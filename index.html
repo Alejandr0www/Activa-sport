@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Activa Sport</title>
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <a class="brand" href="#principiantes">
+            <img src="assets/images/logo.svg" alt="" width="48" height="48">
+            <span>Activa Sport<small>Tu espacio deportivo</small></span>
+        </a>
+        <nav aria-label="Tipos de usuario">
+            <a href="#principiantes" data-page="principiantes">Principiantes</a>
+            <a href="#acompanados" data-page="acompanados">En grupo</a>
+            <a href="#accesible" data-page="accesible">Accesibilidad</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="intro">
+            <p class="overline">ACTIVA SPORT / PANEL DE ACTIVIDADES</p>
+            <h1 id="titulo">Usuarios principiantes</h1>
+            <p id="descripcion">Organiza tus actividades y consulta tu registro personal.</p>
+        </div>
+
+        <section class="panel" aria-labelledby="tituloRutina">
+            <h2 id="tituloRutina">Rutina por zona muscular</h2>
+            <div class="categories" id="categorias" aria-label="Zona muscular">
+                <button type="button" data-zone="Brazo">Brazo</button>
+                <button type="button" data-zone="Pecho">Pecho</button>
+                <button type="button" data-zone="Pierna">Pierna</button>
+                <button type="button" data-zone="Espalda">Espalda</button>
+            </div>
+            <p class="category-label">Categoría seleccionada: <strong id="zona"></strong></p>
+            <div class="exercise-grid" id="ejercicios"></div>
+            <p class="hint">Catálogo ilustrativo; no es una guía de entrenamiento ni una prescripción de ejercicio.</p>
+        </section>
+
+        <section id="principiantes" class="panel">
+            <h2>Organiza tu actividad</h2>
+            <button id="iniciarEntrenamiento">Iniciar entrenamiento (demo)</button>
+            <div id="confirmarEntrenamiento" hidden>
+                <p>¿Estás seguro de que quieres continuar con el registro de ejemplo?</p>
+                <button id="si" class="secondary">Sí</button>
+                <button id="no" class="secondary">No</button>
+            </div>
+            <form id="registro" hidden>
+                <p class="hint">Campos de registro opcionales, sin recomendaciones de peso, repeticiones o series.</p>
+                <div class="form-grid">
+                    <label>Peso registrado (kg)<input id="peso" type="number" min="0" step="0.1" placeholder="Opcional"></label>
+                    <label>Repeticiones registradas<input id="repeticiones" type="number" min="0" step="1" placeholder="Opcional"></label>
+                    <label>Series registradas<input id="series" type="number" min="0" step="1" placeholder="Opcional"></label>
+                </div>
+                <button type="submit">Guardar rutina de ejemplo</button>
+            </form>
+            <p id="estadoRegistro" role="status"></p>
+            <div class="subpanel">
+                <h3>Mi progreso</h3>
+                <p id="progreso">Sin registros todavía.</p>
+                <button class="secondary" id="borrarRegistro">Limpiar registro</button>
+            </div>
+            <div class="subpanel">
+                <span class="tag">Sugerencia simulada</span>
+                <h3>Descubrir nuevas actividades</h3>
+                <p>Explora otra categoría del catálogo. Tú decides si cambiarla.</p>
+                <button class="secondary" id="sugerir">Ver otra categoría</button>
+                <p id="sugerencia" role="status"></p>
+                <button id="aplicar" hidden>Ver categoría sugerida</button>
+                <button class="secondary" id="descartar" hidden>Descartar</button>
+            </div>
+        </section>
+
+        <section id="acompanados" class="panel" hidden>
+            <h2>Entrena con tus acompañantes</h2>
+            <div class="form-grid">
+                <label>Cantidad de acompañantes<input id="cantidad" type="number" min="0" max="30" value="2"></label>
+                <label>Día<select id="dia"><option>Lunes</option><option>Miércoles</option><option>Sábado</option></select></label>
+                <label>Horario<select id="horario"><option value="manana">Mañana</option><option value="tarde">Tarde</option><option value="noche">Noche</option></select></label>
+            </div>
+            <button id="buscarSedes">Buscar sedes por aforo y máquinas disponibles</button>
+            <p id="estadoGrupo" role="status"></p>
+            <div id="sedesGrupo" class="site-grid"></div>
+            <div class="subpanel">
+                <h3>Compartir rutina</h3>
+                <p id="resumenGrupo">Selecciona una sede para continuar.</p>
+                <button id="compartir" class="secondary" disabled>Copiar resumen</button>
+                <button id="iniciarGrupo" disabled>Confirmar rutina de ejemplo</button>
+            </div>
+        </section>
+
+        <section id="accesible" class="panel" hidden>
+            <h2>Sedes con opciones de accesibilidad</h2>
+            <div class="access-tools">
+                <button class="secondary" id="menos" aria-label="Reducir texto">A−</button>
+                <button class="secondary" id="mas" aria-label="Aumentar texto">A+</button>
+                <button class="secondary" id="contraste" aria-pressed="false">Alto contraste</button>
+            </div>
+            <div class="form-grid">
+                <label>Día<select id="diaAcc"><option>Lunes</option><option>Miércoles</option><option>Sábado</option></select></label>
+                <label>Horario<select id="horaAcc"><option value="manana">Mañana</option><option value="tarde">Tarde</option><option value="noche">Noche</option></select></label>
+                <label class="check"><input id="soloAcc" type="checkbox" checked> Ver sedes con opciones de accesibilidad</label>
+            </div>
+            <button id="verSedes">Ver sedes</button>
+            <p id="estadoAcc" role="status"></p>
+            <div id="sedesAcc" class="site-grid"></div>
+            <h3>Ver entrenadores personalizados</h3>
+            <p class="hint">Perfiles ficticios. Comprueba las condiciones y cualificaciones con el establecimiento.</p>
+            <div id="entrenadores" class="trainer-grid"></div>
+            <p id="seleccionAcc" role="status">Selecciona una sede y un entrenador.</p>
+            <button id="iniciarAcc" disabled>Confirmar selección de ejemplo</button>
+        </section>
+        <p class="notice">Prototipo de práctica de IHC. Las sedes, disponibilidades y perfiles son datos ficticios. No realiza reservas ni ofrece asesoramiento deportivo.</p>
+    </main>
+
+    <dialog id="dialogo">
+        <form method="dialog">
+            <h2>Confirmar selección</h2>
+            <p id="mensajeDialogo"></p>
+            <button value="cancelar" class="secondary">Cancelar</button>
+            <button value="confirmar">Confirmar</button>
+        </form>
+    </dialog>
+    <footer>Activa Sport · Proyecto de práctica</footer>
+</body>
+</html>
